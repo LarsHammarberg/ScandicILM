@@ -1,0 +1,38 @@
+{
+  "TenantName": "ffcg1se",
+  "TenantId": "<tenant-guid>",
+  "SearchRegion": "EUR",
+
+  "ValidUntilInternalName": "ValidUntil",
+  "ValidUntilDisplayNames": ["Valid until", "Giltig till", "ValidUntil"],
+  "ValidUntilManagedProperty": "RefinableDate00",
+  "OwnerInternalName": "ILMOwner",
+  "OwnerManagedProperty": "ILMOwnerOWSUSER",
+
+  "HorizonDays": 90,
+  "Buckets": { "Due7": 7, "Due30": 30 },
+  "IncludeAllSitePages": false,
+  "ExcludeSiteUrlPatterns": ["-my.sharepoint.com", "/sites/archive-", "/contentstorage/", "/portals/personal/"],
+
+  "RegisterSiteUrl": "https://ffcg1se.sharepoint.com/sites/ILM-Governance",
+  "RegisterListName": "ILM Register",
+  "SnapshotLibraryPath": "ILM Snapshots",
+
+  "Digest": {
+    "Enabled": false,
+    "SenderMailbox": "ilm-noreply@forefront.se",
+    "NotifyStatuses": ["Expired", "Due within 7 days", "Due within 30 days"],
+    "FallbackRecipient": "lars.hammarberg@forefront.se"
+  },
+
+  "Enforcement": {
+    "GraceDaysAfterExpiry": 30,
+    "RetentionLabelName": "ILM - Expired content",
+    "WhatIf": true
+  },
+
+  "Auth": {
+    "ClientId": "<app-registration-client-id - only for local/cert runs>",
+    "CertificateThumbprint": "<thumbprint - only for local/cert runs>"
+  }
+}

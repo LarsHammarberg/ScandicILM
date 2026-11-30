@@ -1,0 +1,15 @@
+-- Table names: 'ILM Register' (query 1), 'ILM Snapshots' (query 2). Add a 'Date' table for trend if desired.
+
+Open items        = CALCULATE ( COUNTROWS ( 'ILM Register' ), 'ILM Register'[Status] <> "Resolved" )
+Expired           = CALCULATE ( COUNTROWS ( 'ILM Register' ), 'ILM Register'[Status] <> "Resolved", 'ILM Register'[Days left (now)] < 0 )
+Due in 7 days     = CALCULATE ( COUNTROWS ( 'ILM Register' ), 'ILM Register'[Status] <> "Resolved", 'ILM Register'[Days left (now)] >= 0, 'ILM Register'[Days left (now)] <= 7 )
+Due in 30 days    = CALCULATE ( COUNTROWS ( 'ILM Register' ), 'ILM Register'[Status] <> "Resolved", 'ILM Register'[Days left (now)] >= 0, 'ILM Register'[Days left (now)] <= 30 )
+Expired %         = DIVIDE ( [Expired], [Open items] )
+Avg days overdue  = AVERAGEX ( FILTER ( 'ILM Register', 'ILM Register'[Status] <> "Resolved" && 'ILM Register'[Days left (now)] < 0 ), - 'ILM Register'[Days left (now)] )
+Resolved last 30 d = CALCULATE ( COUNTROWS ( 'ILM Register' ), 'ILM Register'[Status] = "Resolved", 'ILM Register'[Resolved on] >= TODAY () - 30 )
+Unowned items     = CALCULATE ( COUNTROWS ( 'ILM Register' ), 'ILM Register'[Status] <> "Resolved", 'ILM Register'[Owner source] = "Fallback" )
+News expired      = CALCULATE ( [Expired], 'ILM Register'[Content kind] = "News page" )
+
+-- Trend (ILM Snapshots)
+Snapshot expired  = CALCULATE ( COUNTROWS ( 'ILM Snapshots' ), 'ILM Snapshots'[ILMStatus] = "Expired" )
+Snapshot open     = COUNTROWS ( 'ILM Snapshots' )
